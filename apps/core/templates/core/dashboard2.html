@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - D' BradPitt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f5f5;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: #1a1a1a;
+            padding: 1rem 2rem;
+            border-bottom: 4px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ff6b35;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff6b35;
+            padding: 0.5rem 1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: #ff6b35;
+            color: #1a1a1a;
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0 #000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .member-section {
+            background: #ff6b35;
+            padding: 2rem;
+            border-bottom: 4px solid #1a1a1a;
+            margin-bottom: 2rem;
+        }
+
+        .member-section h1 {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            text-transform: uppercase;
+        }
+
+        .stats-card {
+            background: white;
+            border: 3px solid #1a1a1a;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .stats-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .btn-tambah {
+            background: #ff6b35;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+            padding: 0.7rem 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .artikel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .artikel-card {
+            background: white;
+            border: 3px solid #1a1a1a;
+            transition: all 0.2s ease;
+            overflow: hidden;
+        }
+
+        .artikel-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 #ff6b35;
+        }
+
+        .artikel-content {
+            padding: 1.5rem;
+        }
+
+        .artikel-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 0.3rem 0.8rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            border: 2px solid #1a1a1a;
+            display: inline-block;
+            font-size: 0.7rem;
+            margin-top: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .btn-edit {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: white;
+            border: 3px solid #1a1a1a;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 4px solid #ff6b35;
+            margin-top: auto;
+        }
+
+        @media (max-width: 992px) {
+            .artikel-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .artikel-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">D' BRADPITT</div>
+        <div class="nav-links">
+            <a href="/" class="nav-btn">HOME</a>
+            <a href="/artikel/tambah/" class="nav-btn">TULIS ARTIKEL</a>
+            <a href="/tentang/" class="nav-btn">TENTANG</a>
+            <a href="/kontak/" class="nav-btn">KONTAK</a>
+            <a href="/logout/" class="nav-btn">LOGOUT</a>
+        </div>
+    </nav>
+
+    <div class="member-section">
+        <h1>MEMBER DASHBOARD</h1>
+        <div style="margin-top: 1rem;">Welcome, {{ request.user.username }}!</div>
+    </div>
+
+    <div class="container">
+        <div class="stats-card">
+            <div class="stats-number">{{ artikel_count }}</div>
+            <div class="stats-label">Total Artikel Anda</div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2>ARTIKEL ANDA</h2>
+            <a href="/artikel/tambah/" class="btn-tambah">+ TULIS ARTIKEL BARU</a>
+        </div>
+
+        {% if artikels %}
+        <div class="artikel-grid">
+            {% for artikel in artikels %}
+            <div class="artikel-card">
+                <div class="artikel-content">
+                    <span style="background: #ff6b35; padding: 0.2rem 0.5rem; font-size: 0.7rem;">{{ artikel.kategori.nama }}</span>
+                    <h3 class="artikel-title">{{ artikel.judul|truncatechars:50 }}</h3>
+                    <p style="color: #666; font-size: 0.8rem; margin: 0.5rem 0;">{{ artikel.created_at|date:"d/m/Y" }}</p>
+                    <p class="artikel-excerpt">{{ artikel.isi|striptags|truncatechars:100 }}</p>
+                    <div>
+                        <a href="/artikel/edit/{{ artikel.id }}/" class="btn-edit">EDIT</a>
+                        <a href="/artikel/hapus/{{ artikel.id }}/" class="btn-delete">HAPUS</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>📝 Belum ada artikel yang Anda tulis.</p>
+            <p style="margin-top: 1rem;">Klik tombol "TULIS ARTIKEL BARU" untuk mulai menulis!</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>D' BradPitt - Premium Men's Fashion | Est. 2024</p>
+    </footer>
+</body>
+</html>

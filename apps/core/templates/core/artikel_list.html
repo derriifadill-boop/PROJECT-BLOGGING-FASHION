@@ -1,0 +1,440 @@
+<!-- apps/core/templates/core/artikel_list.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Artikel - D' BradPitt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            background: #f5f5f5;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #1a1a1a;
+            padding: 1rem 2rem;
+            border-bottom: 4px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ff6b35;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff6b35;
+            padding: 0.5rem 1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: #ff6b35;
+            color: #1a1a1a;
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0 #000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            color: #1a1a1a;
+            border-left: 6px solid #ff6b35;
+            padding-left: 1rem;
+        }
+
+        .btn-tambah {
+            background: #ff6b35;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+            padding: 0.7rem 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn-tambah:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 #1a1a1a;
+        }
+
+        /* Grid Layout */
+        .artikel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .artikel-card {
+            background: white;
+            border: 3px solid #1a1a1a;
+            transition: all 0.2s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .artikel-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 #ff6b35;
+        }
+
+        .artikel-image-wrapper {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            border-bottom: 3px solid #1a1a1a;
+            background: #1a1a1a;
+        }
+
+        .artikel-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .artikel-card:hover .artikel-image {
+            transform: scale(1.05);
+        }
+
+        .artikel-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ddd 0%, #bbb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a1a;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .artikel-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .artikel-category {
+            display: inline-block;
+            background: #ff6b35;
+            color: #1a1a1a;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            align-self: flex-start;
+            border: 1px solid #1a1a1a;
+        }
+
+        .artikel-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+            line-height: 1.4;
+            font-weight: bold;
+        }
+
+        .artikel-meta {
+            font-size: 0.7rem;
+            color: #666;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .artikel-excerpt {
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            flex: 1;
+        }
+
+        .artikel-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 0.3rem 0.8rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            border: 2px solid #1a1a1a;
+            transition: all 0.2s ease;
+            display: inline-block;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-edit:hover, .btn-delete:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 2px 2px 0 #1a1a1a;
+        }
+
+        /* ALERT MODERN STYLES */
+        .messages-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-left: 4px solid #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            transition: opacity 0.5s ease;
+            animation: slideDown 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .alert-error {
+            background: #f44336;
+            color: white;
+        }
+
+        .alert-warning {
+            background: #ff9800;
+            color: #1a1a1a;
+        }
+
+        .alert-info {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-close {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: inherit;
+            opacity: 0.7;
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: white;
+            border: 3px solid #1a1a1a;
+            color: #666;
+        }
+
+        .empty-state p {
+            font-size: 1.2rem;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 4px solid #ff6b35;
+            margin-top: auto;
+        }
+
+        @media (max-width: 992px) {
+            .artikel-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .artikel-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">D' BRADPITT</div>
+        <div class="nav-links">
+            <a href="/dashboard/" class="nav-btn">DASHBOARD</a>
+            <a href="/kategori/" class="nav-btn">KATEGORI</a>
+            <a href="/galeri/" class="nav-btn">GALERI</a>
+            <a href="/users/" class="nav-btn">USER</a>
+            <a href="/tentang/" class="nav-btn">TENTANG</a>
+            <a href="/kontak/" class="nav-btn">KONTAK</a>
+            <a href="/logout/" class="nav-btn">LOGOUT</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- ALERT NOTIFICATION MODERN -->
+        {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                <button class="btn-close" onclick="this.parentElement.remove()">×</button>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="header-section">
+            <h1>DAFTAR ARTIKEL</h1>
+            <a href="/artikel/tambah/" class="btn-tambah">+ TAMBAH ARTIKEL</a>
+        </div>
+
+        {% if artikels %}
+        <div class="artikel-grid">
+            {% for artikel in artikels %}
+            <div class="artikel-card">
+                <div class="artikel-image-wrapper">
+                    {% if artikel.gambar %}
+                    <img src="{{ artikel.gambar.url }}" alt="{{ artikel.judul }}" class="artikel-image">
+                    {% else %}
+                    <div class="artikel-image-placeholder">
+                        NO IMAGE
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="artikel-content">
+                    <span class="artikel-category">{{ artikel.kategori.nama }}</span>
+                    <h3 class="artikel-title">{{ artikel.judul|truncatechars:50 }}</h3>
+                    <div class="artikel-meta">
+                        👤 {{ artikel.penulis.username }} | 📅 {{ artikel.created_at|date:"d/m/Y H:i" }}
+                    </div>
+                    <div class="artikel-excerpt">{{ artikel.isi|truncatechars_html:120|safe }}</div>
+                    <div class="artikel-actions">
+                        <a href="/artikel/edit/{{ artikel.id }}/" class="btn-edit">✏️ EDIT</a>
+                        <a href="/artikel/hapus/{{ artikel.id }}/" class="btn-delete">🗑️ HAPUS</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>📝 Belum ada artikel.</p>
+            <p style="margin-top: 1rem;">Silakan tambah artikel terlebih dahulu.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        <p>D' BradPitt - Premium Men's Fashion | Est. 2024</p>
+    </footer>
+
+    <!-- ALERT AUTO HIDE SCRIPT -->
+    <script>
+        setTimeout(function() {
+            let alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                alert.style.transition = 'opacity 0.5s ease';
+                alert.style.opacity = '0';
+                setTimeout(function() {
+                    if (alert.parentElement) {
+                        alert.remove();
+                    }
+                }, 500);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>

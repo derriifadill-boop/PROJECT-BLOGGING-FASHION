@@ -1,0 +1,138 @@
+<!-- apps/core/templates/core/galeri_list.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri - D' BradPitt</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f5f5f5; font-family: 'Courier New', monospace; display: flex; flex-direction: column; min-height: 100vh; }
+        .navbar { background: #1a1a1a; padding: 1rem 2rem; border-bottom: 4px solid #ff6b35; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { color: #ff6b35; font-size: 1.5rem; font-weight: bold; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .nav-btn { background: transparent; color: white; border: 2px solid #ff6b35; padding: 0.5rem 1rem; text-decoration: none; font-weight: bold; transition: 0.2s; display: inline-block; }
+        .nav-btn:hover { background: #ff6b35; color: #1a1a1a; transform: translate(-2px, -2px); box-shadow: 3px 3px 0 #000; }
+        .container { max-width: 1400px; margin: 2rem auto; padding: 0 2rem; flex: 1; }
+        h1 { font-size: 2rem; border-left: 6px solid #ff6b35; padding-left: 1rem; margin-bottom: 2rem; }
+
+        /* Horizontal scroll untuk album */
+        .album-grid {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding-bottom: 1rem;
+            scroll-snap-type: x mandatory;
+        }
+
+        .album-card {
+            background: white;
+            border: 3px solid #1a1a1a;
+            transition: 0.2s;
+            overflow: hidden;
+            min-width: 300px;
+            max-width: 300px;
+            scroll-snap-align: start;
+        }
+
+        .album-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 #ff6b35;
+        }
+
+        .album-cover {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #1a1a1a;
+            background: #ddd;
+        }
+
+        .album-info {
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .album-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .album-info h3 a {
+            text-decoration: none;
+            color: #1a1a1a;
+        }
+
+        .album-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .album-info .foto-count {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        /* Custom scrollbar */
+        .album-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+        .album-grid::-webkit-scrollbar-track {
+            background: #ddd;
+            border-radius: 4px;
+        }
+        .album-grid::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 4px;
+        }
+
+        footer { background: #1a1a1a; color: white; text-align: center; padding: 1.5rem; border-top: 4px solid #ff6b35; margin-top: auto; }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; text-align: center; }
+            .album-card { min-width: 260px; max-width: 260px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">D' BRADPITT</div>
+        <div class="nav-links">
+            <a href="/dashboard/" class="nav-btn">DASHBOARD</a>
+            <a href="/kategori/" class="nav-btn">KATEGORI</a>
+            <a href="/artikel/" class="nav-btn">ARTIKEL</a>
+            <a href="/users/" class="nav-btn">USERS</a>
+            <a href="/tentang/" class="nav-btn">TENTANG</a>
+            <a href="/kontak/" class="nav-btn">KONTAK</a>
+            <a href="/galeri/" class="nav-btn">GALERI</a>
+            <a href="/logout/" class="nav-btn">LOGOUT</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>GALERI FOTO</h1>
+        <div class="album-grid">
+            {% for album in albums %}
+            <div class="album-card">
+                {% if album.cover %}
+                <img src="{{ album.cover.url }}" class="album-cover" alt="{{ album.nama }}">
+                {% else %}
+                <div class="album-cover" style="display: flex; align-items: center; justify-content: center;">📷</div>
+                {% endif %}
+                <div class="album-info">
+                    <h3><a href="/galeri/{{ album.slug }}/">{{ album.nama }}</a></h3>
+                    <p>{{ album.deskripsi|truncatechars:80 }}</p>
+                    <div class="foto-count">{{ album.fotos.count }} foto</div>
+                </div>
+            </div>
+            {% empty %}
+            <p>Belum ada album galeri.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer>D' BradPitt - Premium Men's Fashion | Est. 2024</footer>
+</body>
+</html>

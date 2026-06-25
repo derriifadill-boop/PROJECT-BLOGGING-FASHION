@@ -1,0 +1,203 @@
+<!-- apps/core/templates/core/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}D' BradPitt{% endblock %}</title>
+    
+    <!-- CKEditor 5 CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f5f5;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #1a1a1a;
+            padding: 1rem 2rem;
+            border-bottom: 4px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ff6b35;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff6b35;
+            padding: 0.5rem 1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: #ff6b35;
+            color: #1a1a1a;
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0 #000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Alert Styles */
+        .messages-container {
+            margin-bottom: 1rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-left: 4px solid #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            transition: opacity 0.5s ease;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-success {
+            background: #4CAF50;
+            color: white;
+            border-left-color: #1a1a1a;
+        }
+
+        .alert-error {
+            background: #f44336;
+            color: white;
+            border-left-color: #1a1a1a;
+        }
+
+        .alert-warning {
+            background: #ff9800;
+            color: #1a1a1a;
+            border-left-color: #1a1a1a;
+        }
+
+        .alert-info {
+            background: #2196F3;
+            color: white;
+            border-left-color: #1a1a1a;
+        }
+
+        .btn-close {
+            float: right;
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            margin-left: 1rem;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 4px solid #ff6b35;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">D' BRADPITT</div>
+        <div class="nav-links">
+            <a href="/dashboard/" class="nav-btn">DASHBOARD</a>
+            <a href="/kategori/" class="nav-btn">KATEGORI</a>
+            <a href="/artikel/" class="nav-btn">ARTIKEL</a>
+            <a href="/logout/" class="nav-btn">LOGOUT</a>
+        </div>
+    </nav>
+
+        <!-- ALERT NOTIFICATION -->
+        {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} fade show" role="alert">
+                <button type="button" class="btn-close" onclick="this.parentElement.remove()">×</button>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>D' BradPitt - Premium Men's Fashion | Est. 2024</p>
+    </footer>
+
+    <!-- ALERT AUTO HILANG (3 detik) -->
+    <script>
+        setTimeout(function() {
+            let alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                alert.style.transition = 'opacity 0.5s ease';
+                alert.style.opacity = '0';
+                setTimeout(function() {
+                    alert.remove();
+                }, 500);
+            });
+        }, 3000);
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

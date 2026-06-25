@@ -1,0 +1,465 @@
+<!-- apps/core/templates/core/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - D' BradPitt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            background: #f5f5f5;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .dashboard-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .header {
+            background: #1a1a1a;
+            padding: 1rem 2rem;
+            border-bottom: 4px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .admin-title span {
+            color: #ff6b35;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .user-name {
+            color: white;
+            font-weight: bold;
+        }
+        .nav-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff6b35;
+            padding: 0.5rem 1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: #ff6b35;
+            color: #1a1a1a;
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0 #000;
+        }
+        
+        .logout-btn {
+            background: #ff6b35;
+            color: #1a1a1a;
+            border: 2px solid white;
+            padding: 0.5rem 1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .logout-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0 white;
+        }
+
+        .admin-section {
+            background: #ff6b35;
+            padding: 2rem;
+            border-bottom: 4px solid #1a1a1a;
+        }
+
+        .admin-section h1 {
+            font-size: 3rem;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .admin-badge {
+            background: #1a1a1a;
+            color: #ff6b35;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            margin-top: 0.5rem;
+            font-weight: bold;
+        }
+
+        .dashboard-content {
+            flex: 1;
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border: 3px solid #1a1a1a;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 6px 6px 0 #ff6b35;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        .sections-title {
+            font-size: 1.8rem;
+            margin: 2rem 0 1.5rem 0;
+            color: #1a1a1a;
+            border-left: 6px solid #ff6b35;
+            padding-left: 1rem;
+        }
+
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-card {
+            background: white;
+            border: 3px solid #1a1a1a;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .section-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 #ff6b35;
+        }
+
+        .section-header {
+            background: #1a1a1a;
+            color: #ff6b35;
+            padding: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .section-body {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .section-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .section-btn {
+            background: #ff6b35;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+            padding: 0.5rem 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .section-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0 #1a1a1a;
+        }
+
+        .section-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ALERT MODERN STYLES */
+        .messages-container {
+            max-width: 1400px;
+            margin: 1rem auto 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-left: 4px solid #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            transition: opacity 0.5s ease;
+            animation: slideDown 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .alert-error {
+            background: #f44336;
+            color: white;
+        }
+
+        .alert-warning {
+            background: #ff9800;
+            color: #1a1a1a;
+        }
+
+        .alert-info {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-close {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: inherit;
+            opacity: 0.7;
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 4px solid #ff6b35;
+            margin-top: auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .admin-section h1 {
+                font-size: 2rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .sections-grid {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-content {
+                padding: 0 1rem;
+            }
+            .messages-container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% load auth_extras %}
+    <div class="dashboard-wrapper">
+        <div class="header">
+            <div class="admin-title">D' <span>BRADPITT</span></div>
+            <div class="user-info">
+                <div class="user-name">Welcome, {{ request.user.username }}</div>
+                <a href="/tentang/" class="nav-btn">TENTANG</a>
+                <a href="/kontak/" class="nav-btn">KONTAK</a>
+                <a href="/logout/" class="logout-btn">LOGOUT</a>
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h1>ADMIN SECTION</h1>
+            <div class="admin-badge">Administrator Dashboard</div>
+        </div>
+
+        <!-- ALERT NOTIFICATION MODERN -->
+        {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                <button class="btn-close" onclick="this.parentElement.remove()">×</button>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="dashboard-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">{{ stats.kategori }}</div>
+                    <div class="stat-label">Kategori</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ stats.artikel }}</div>
+                    <div class="stat-label">Artikel</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ stats.galery }}</div>
+                    <div class="stat-label">Galery</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{ stats.users }}</div>
+                    <div class="stat-label">Users</div>
+                </div>
+            </div>
+
+            <h2 class="sections-title">MANAGE SECTIONS</h2>
+
+            <div class="sections-grid">
+                <!-- KATEGORI - Hanya Admin & Editor -->
+                {% if request.user|in_groups:"Admin,Editor" %}
+                <div class="section-card">
+                    <div class="section-header">KATEGORI</div>
+                    <div class="section-body">
+                        <div class="section-icon">📁</div>
+                        <div class="section-desc">Manage Kategori Produk</div>
+                        <a href="/kategori/" class="section-btn">MANAGE KATEGORI</a>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- ARTIKEL - Semua user yang login -->
+                <div class="section-card">
+                    <div class="section-header">ARTIKEL</div>
+                    <div class="section-body">
+                        <div class="section-icon">📝</div>
+                        <div class="section-desc">Manage Artikel Anda</div>
+                        <a href="/artikel/" class="section-btn">MANAGE ARTIKEL</a>
+                    </div>
+                </div>
+                
+                <!-- GALERY - Hanya Admin & Editor -->
+                {% if request.user|in_groups:"Admin,Editor" %}
+                <div class="section-card">
+                    <div class="section-header">GALERY</div>
+                    <div class="section-body">
+                        <div class="section-icon">🖼️</div>
+                        <div class="section-desc">Manage galeri foto</div>
+                        <a href="/galeri/" class="section-btn">MANAGE GALERY</a>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- USERS - Hanya Admin -->
+                {% if request.user|in_groups:"Admin" %}
+                <div class="section-card">
+                    <div class="section-header">USERS</div>
+                    <div class="section-body">
+                        <div class="section-icon">👥</div>
+                        <div class="section-desc">Manage user accounts</div>
+                        <a href="/users/" class="section-btn">MANAGE USERS</a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <footer>
+            <p>D' BradPitt - Premium Men's Fashion | Est. 2024</p>
+        </footer>
+    </div>
+
+    <!-- ALERT AUTO HIDE SCRIPT -->
+    <script>
+        setTimeout(function() {
+            let alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                alert.style.transition = 'opacity 0.5s ease';
+                alert.style.opacity = '0';
+                setTimeout(function() {
+                    if (alert.parentElement) {
+                        alert.remove();
+                    }
+                }, 500);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>

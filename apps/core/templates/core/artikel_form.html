@@ -1,0 +1,206 @@
+<!-- apps/core/templates/core/artikel_form.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - D' BradPitt</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #f5f5f5;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background: #1a1a1a;
+            padding: 1rem 2rem;
+            border-bottom: 4px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo { color: #ff6b35; font-size: 1.5rem; font-weight: bold; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .nav-btn {
+            background: transparent; color: white; border: 2px solid #ff6b35;
+            padding: 0.5rem 1rem; font-family: 'Courier New', monospace;
+            font-weight: bold; text-decoration: none; transition: all 0.2s ease;
+        }
+        .nav-btn:hover {
+            background: #ff6b35; color: #1a1a1a;
+            transform: translate(-2px, -2px); box-shadow: 3px 3px 0 #000;
+        }
+        .messages-container { max-width: 900px; margin: 1rem auto 0 auto; padding: 0 2rem; }
+        .alert {
+            padding: 1rem; border-left: 4px solid #1a1a1a; font-weight: bold;
+            margin-bottom: 0.5rem; transition: opacity 0.5s ease; animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .alert-success { background: #4CAF50; color: white; border-left-color: #1a1a1a; }
+        .alert-error   { background: #f44336; color: white; border-left-color: #1a1a1a; }
+        .alert-warning { background: #ff9800; color: #1a1a1a; border-left-color: #1a1a1a; }
+        .alert-info    { background: #2196F3; color: white; border-left-color: #1a1a1a; }
+        .btn-close {
+            float: right; background: transparent; border: none;
+            font-size: 1.2rem; font-weight: bold; cursor: pointer; color: white; margin-left: 1rem;
+        }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; flex: 1; width: 100%; }
+        .form-box {
+            background: white; border: 4px solid #1a1a1a;
+            padding: 2rem; box-shadow: 10px 10px 0 #ff6b35;
+        }
+        .form-box h1 {
+            font-size: 1.8rem; margin-bottom: 1.5rem; color: #1a1a1a;
+            border-left: 6px solid #ff6b35; padding-left: 1rem;
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        label {
+            display: block; font-weight: bold; margin-bottom: 0.5rem;
+            color: #1a1a1a; text-transform: uppercase; font-size: 0.85rem;
+        }
+        .form-input {
+            width: 100%; padding: 0.8rem; border: 2px solid #1a1a1a;
+            background: white; font-family: 'Courier New', monospace;
+            font-size: 1rem; transition: all 0.2s ease;
+        }
+        .form-input:focus {
+            outline: none; background: #fff5f0;
+            transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #ff6b35;
+        }
+        textarea.form-input { resize: vertical; }
+        select.form-input { cursor: pointer; }
+        input[type="file"].form-input { padding: 0.5rem; }
+        .form-buttons { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .btn-submit, .btn-cancel {
+            padding: 0.8rem 1.5rem; font-family: 'Courier New', monospace;
+            font-weight: bold; border: 2px solid #1a1a1a; cursor: pointer;
+            transition: all 0.2s ease; text-decoration: none;
+            text-align: center; display: inline-block;
+        }
+        .btn-submit { background: #ff6b35; color: #1a1a1a; }
+        .btn-cancel { background: #ddd; color: #1a1a1a; }
+        .btn-submit:hover, .btn-cancel:hover {
+            transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #1a1a1a;
+        }
+        .current-image { margin-top: 0.5rem; padding: 0.5rem; background: #f5f5f5; border-left: 3px solid #ff6b35; }
+        .current-image img { max-width: 100px; margin-top: 0.5rem; border: 2px solid #1a1a1a; }
+
+        /* CKEditor 5 Neobrutalism Theme */
+        .ck-editor__editable {
+            min-height: 400px;
+            border: 2px solid #1a1a1a !important;
+            font-family: 'Courier New', monospace !important;
+        }
+        .ck-editor__editable:focus {
+            background: #fff5f0 !important;
+            box-shadow: 4px 4px 0 #ff6b35 !important;
+            border-color: #ff6b35 !important;
+        }
+        .ck-toolbar {
+            border: 2px solid #1a1a1a !important;
+            border-bottom: none !important;
+            background: #1a1a1a !important;
+        }
+        .ck-toolbar .ck-button { color: #ff6b35 !important; }
+        .ck-toolbar .ck-button:hover { background: #ff6b35 !important; color: #1a1a1a !important; }
+        .ck-toolbar .ck-button.ck-on { background: #ff6b35 !important; color: #1a1a1a !important; }
+        .ck-toolbar__separator { background: #444 !important; }
+        .ck-dropdown__panel { border: 2px solid #1a1a1a !important; }
+
+        footer {
+            background: #1a1a1a; color: white; text-align: center;
+            padding: 1.5rem; border-top: 4px solid #ff6b35; margin-top: auto;
+        }
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; text-align: center; }
+            .form-buttons { flex-direction: column; }
+            .container { padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">D' BRADPITT</div>
+        <div class="nav-links">
+            <a href="/dashboard/" class="nav-btn">DASHBOARD</a>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" role="alert">
+            <button type="button" class="btn-close" onclick="this.parentElement.remove()">×</button>
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="container">
+        <div class="form-box">
+            <h1>{{ title }}</h1>
+            <form method="POST" enctype="multipart/form-data" id="artikelForm">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {% if field.name == 'isi' %}
+                        <textarea name="{{ field.name }}" id="ckeditor-isi" class="form-input">{{ field.value|default:'' }}</textarea>
+                    {% else %}
+                        {{ field }}
+                    {% endif %}
+                    {% if field.help_text %}
+                    <div style="font-size: 0.7rem; color: #666; margin-top: 0.3rem;">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                    <div style="color: #f44336; font-size: 0.8rem; margin-top: 0.3rem;">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit">SIMPAN</button>
+                    <a href="/artikel/" class="btn-cancel">BATAL</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>D' BradPitt - Premium Men's Fashion | Est. 2024</p>
+    </footer>
+
+    <!-- CKEditor 5 pre-built dari jsdelivr (no importmap) -->
+    <script src="https://cdn.jsdelivr.net/npm/@ckeditor/ckeditor5-build-classic@40.2.0/build/ckeditor.js"></script>
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#ckeditor-isi'), {
+                toolbar: [
+                    'heading', '|',
+                    'bold', 'italic', 'link', '|',
+                    'bulletedList', 'numberedList', '|',
+                    'insertTable', 'blockQuote', '|',
+                    'imageUpload', 'undo', 'redo'
+                ]
+            })
+            .then(editor => console.log('CKEditor 5 ready'))
+            .catch(error => console.error('CKEditor error:', error));
+
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(el => {
+                el.style.transition = 'opacity 0.5s ease';
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 500);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>

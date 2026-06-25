@@ -1,0 +1,369 @@
+<!-- apps/core/templates/core/home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - D' BradPitt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            background: #f5f5f5;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #1a1a1a;
+            padding: 1.5rem 3rem;
+            border-bottom: 4px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ff6b35;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff6b35;
+            padding: 0.6rem 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn:hover {
+            background: #ff6b35;
+            color: #1a1a1a;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 #000;
+        }
+
+        /* DISABLED STATE - buat dashboard yang belum login */
+        .nav-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .nav-btn.disabled:hover {
+            transform: none;
+            box-shadow: none;
+            background: transparent;
+            color: white;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            color: #ff6b35;
+        }
+
+        .hero-border {
+            width: 100px;
+            height: 6px;
+            background: #ff6b35;
+            margin: 1.5rem auto;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border: 3px solid #1a1a1a;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 #ff6b35;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ff6b35;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* ========== ARTIKEL SECTION ========== */
+        .artikel-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .artikel-section-title {
+            font-size: 2rem;
+            color: #1a1a1a;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .artikel-section-border {
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+            margin: 1rem auto 2rem auto;
+        }
+
+        .home-artikel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .home-artikel-card {
+            background: white;
+            border: 3px solid #1a1a1a;
+            transition: all 0.2s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .home-artikel-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 #ff6b35;
+        }
+
+        .home-artikel-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid #1a1a1a;
+        }
+
+        .home-artikel-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            border-bottom: 3px solid #1a1a1a;
+        }
+
+        .home-artikel-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .home-artikel-category {
+            display: inline-block;
+            background: #ff6b35;
+            color: #1a1a1a;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            align-self: flex-start;
+        }
+
+        .home-artikel-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .home-artikel-excerpt {
+            color: #555;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+            flex: 1;
+        }
+
+        .home-artikel-meta {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .home-empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border: 3px solid #1a1a1a;
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 4px solid #ff6b35;
+            margin-top: auto;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .home-artikel-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .home-artikel-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">D' BRADPITT</div>
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <!-- UDAH LOGIN: dashboard bisa diklik -->
+                <a href="/dashboard/" class="nav-btn">DASHBOARD</a>
+                <a href="/tentang/" class="nav-btn">TENTANG</a>
+                <a href="/kontak/" class="nav-btn">KONTAK</a>
+                <a href="/logout/" class="nav-btn">LOGOUT</a>
+            {% else %}
+                <!-- BELUM LOGIN: dashboard disabled (gabisa diklik) -->
+                <a href="#" class="nav-btn disabled" onclick="return false;">DASHBOARD</a>
+                <a href="/login/" class="nav-btn">LOGIN</a>
+                <a href="/register/" class="nav-btn">REGISTER</a>
+                <a href="/tentang/" class="nav-btn">TENTANG</a>
+                <a href="/kontak/" class="nav-btn">KONTAK</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>D' <span>BRADPITT</span></h1>
+        <div class="hero-border"></div>
+        <p>Premium style, bold statement, and unapologetic confidence for the modern gentleman</p>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <h3>PREMIUM STYLE</h3>
+            <p>High-quality fashion collection for the modern man who values elegance and comfort</p>
+        </div>
+        <div class="feature-card">
+            <h3>BOLD STATEMENT</h3>
+            <p>Make an impression with designs that speak confidence and sophistication</p>
+        </div>
+        <div class="feature-card">
+            <h3>LIMITED EDITION</h3>
+            <p>Exclusive drops and authentic pieces you won't find anywhere else</p>
+        </div>
+    </div>
+
+    <!-- DAFTAR ARTIKEL TERBARU -->
+    <div class="artikel-section">
+        <h2 class="artikel-section-title">ARTIKEL TERBARU</h2>
+        <div class="artikel-section-border"></div>
+        
+        <div class="home-artikel-grid">
+            {% for artikel in latest_artikels %}
+            <div class="home-artikel-card">
+                {% if artikel.gambar %}
+                <img src="{{ artikel.gambar.url }}" alt="{{ artikel.judul }}" class="home-artikel-image">
+                {% else %}
+                <div class="home-artikel-image-placeholder">
+                    NO IMAGE
+                </div>
+                {% endif %}
+                <div class="home-artikel-content">
+                    <span class="home-artikel-category">{{ artikel.kategori.nama }}</span>
+                    <h3 class="home-artikel-title">{{ artikel.judul|truncatechars:60 }}</h3>
+                    <p class="home-artikel-excerpt">{{ artikel.isi|striptags|truncatechars:100 }}</p>
+                    <div class="home-artikel-meta">
+                        👤 {{ artikel.penulis.username }} | 📅 {{ artikel.created_at|date:"d/m/Y" }}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="home-empty-state">
+                <p>📝 Belum ada artikel. Silakan login untuk menulis artikel.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer>
+        <p>D' BradPitt - Premium Men's Fashion | Est. 2024</p>
+    </footer>
+</body>
+</html>

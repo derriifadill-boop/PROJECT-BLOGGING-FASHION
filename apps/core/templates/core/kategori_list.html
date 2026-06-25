@@ -1,0 +1,340 @@
+<!-- apps/core/templates/core/kategori_list.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Kategori - D' BradPitt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f5f5;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: #1a1a1a;
+            padding: 1rem 2rem;
+            border-bottom: 4px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ff6b35;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff6b35;
+            padding: 0.5rem 1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: #ff6b35;
+            color: #1a1a1a;
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0 #000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            color: #1a1a1a;
+            border-left: 6px solid #ff6b35;
+            padding-left: 1rem;
+        }
+
+        .btn-tambah {
+            background: #ff6b35;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+            padding: 0.7rem 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-tambah:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 #1a1a1a;
+        }
+
+        .table-wrapper {
+            background: white;
+            border: 3px solid #1a1a1a;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #1a1a1a;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #fff5f0;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 0.3rem 0.8rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            border: 2px solid #1a1a1a;
+            transition: all 0.2s ease;
+            display: inline-block;
+            margin: 0 0.2rem;
+        }
+
+        .btn-edit {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-edit:hover, .btn-delete:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 2px 2px 0 #1a1a1a;
+        }
+
+        /* ALERT MODERN STYLES */
+        .messages-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-left: 4px solid #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            transition: opacity 0.5s ease;
+            animation: slideDown 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .alert-error {
+            background: #f44336;
+            color: white;
+        }
+
+        .alert-warning {
+            background: #ff9800;
+            color: #1a1a1a;
+        }
+
+        .alert-info {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-close {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: inherit;
+            opacity: 0.7;
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 4px solid #ff6b35;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .header-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            th, td {
+                padding: 0.5rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">D' BRADPITT</div>
+        <div class="nav-links">
+            <a href="/dashboard/" class="nav-btn">DASHBOARD</a>
+            <a href="/artikel/" class="nav-btn">ARTIKEL</a>
+            <a href="/galeri/" class="nav-btn">GALERI</a>
+            <a href="/users/" class="nav-btn">USER</a>
+            <a href="/tentang/" class="nav-btn">TENTANG</a>
+            <a href="/kontak/" class="nav-btn">KONTAK</a>
+            <a href="/logout/" class="nav-btn">LOGOUT</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- ALERT NOTIFICATION MODERN -->
+        {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                <button class="btn-close" onclick="this.parentElement.remove()">×</button>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="header-section">
+            <h1>DAFTAR KATEGORI</h1>
+            <a href="/kategori/tambah/" class="btn-tambah">+ TAMBAH KATEGORI</a>
+        </div>
+
+        <div class="table-wrapper">
+            {% if kategoris %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>NAMA KATEGORI</th>
+                        <th>SLUG</th>
+                        <th>DESKRIPSI</th>
+                        <th>TANGGAL</th>
+                        <th>AKSI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for kategori in kategoris %}
+                    <tr>
+                        <td>{{ kategori.id }}</td>
+                        <td><strong>{{ kategori.nama }}</strong></td>
+                        <td>{{ kategori.slug }}</td>
+                        <td>{{ kategori.deskripsi|truncatechars:50|default:"-" }}</td>
+                        <td>{{ kategori.created_at|date:"d/m/Y" }}</td>
+                        <td>
+                            <a href="/kategori/edit/{{ kategori.id }}/" class="btn-edit">EDIT</a>
+                            <a href="/kategori/hapus/{{ kategori.id }}/" class="btn-delete">HAPUS</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <p>Belum ada kategori. Silakan tambah kategori terlebih dahulu.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <footer>
+        <p>D' BradPitt - Premium Men's Fashion | Est. 2024</p>
+    </footer>
+
+    <!-- ALERT AUTO HIDE SCRIPT -->
+    <script>
+        setTimeout(function() {
+            let alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                alert.style.transition = 'opacity 0.5s ease';
+                alert.style.opacity = '0';
+                setTimeout(function() {
+                    if (alert.parentElement) {
+                        alert.remove();
+                    }
+                }, 500);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>

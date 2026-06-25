@@ -1,0 +1,63 @@
+<!-- apps/core/templates/core/contact.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - D' BradPitt</title>
+    <style>
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f5f5f5; font-family: 'Courier New', monospace; display: flex; flex-direction: column; min-height: 100vh; }
+        .navbar { background: #1a1a1a; padding: 1rem 2rem; border-bottom: 4px solid #ff6b35; display: flex; justify-content: space-between; align-items: center; }
+        .logo { color: #ff6b35; font-size: 1.5rem; font-weight: bold; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 1rem; }
+        .nav-btn { background: transparent; color: white; border: 2px solid #ff6b35; padding: 0.5rem 1rem; text-decoration: none; font-weight: bold; }
+        .nav-btn:hover { background: #ff6b35; color: #1a1a1a; transform: translate(-2px, -2px); box-shadow: 3px 3px 0 #000; }
+        .container { max-width: 900px; margin: 4rem auto; padding: 0 2rem; flex: 1; }
+        .contact-box { background: white; border: 4px solid #1a1a1a; padding: 2rem; box-shadow: 10px 10px 0 #ff6b35; }
+        .contact-box h1 { font-size: 2rem; margin-bottom: 1.5rem; color: #1a1a1a; border-left: 6px solid #ff6b35; padding-left: 1rem; }
+        .contact-info { margin: 1.5rem 0; }
+        .contact-item { margin-bottom: 1rem; padding: 0.5rem; border-left: 3px solid #ff6b35; }
+        .contact-item strong { color: #ff6b35; }
+        footer { background: #1a1a1a; color: white; text-align: center; padding: 1.5rem; border-top: 4px solid #ff6b35; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">D' BRADPITT</div>
+        <div class="nav-links">
+            <a href="/" class="nav-btn">HOME</a>
+            <a href="/tentang/" class="nav-btn">TENTANG</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="contact-box">
+            <h1>HUBUNGI KAMI</h1>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>📞 Telepon</strong><br>
+                    +62 812 3456 7890
+                </div>
+                <div class="contact-item">
+                    <strong>✉️ Email</strong><br>
+                    info@dbradpitt.com
+                </div>
+                <div class="contact-item">
+                    <strong>🏢 Alamat</strong><br>
+                    Jl. Pemuda No. 123, Samarinda, Kalimantan Timur
+                </div>
+                <div class="contact-item">
+                    <strong>🕒 Jam Operasional</strong><br>
+                    Senin - Sabtu: 09.00 - 17.00 WIB
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>D' BradPitt - Premium Men's Fashion | Est. 2024</p>
+    </footer>
+</body>
+</html>

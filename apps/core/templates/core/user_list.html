@@ -1,0 +1,341 @@
+<!-- apps/core/templates/core/user_list.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - D' BradPitt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f5f5;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: #1a1a1a;
+            padding: 1rem 2rem;
+            border-bottom: 4px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ff6b35;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid #ff6b35;
+            padding: 0.5rem 1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: #ff6b35;
+            color: #1a1a1a;
+            transform: translate(-2px, -2px);
+            box-shadow: 3px 3px 0 #000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            color: #1a1a1a;
+            border-left: 6px solid #ff6b35;
+            padding-left: 1rem;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-input {
+            padding: 0.5rem 1rem;
+            border: 2px solid #1a1a1a;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+        }
+
+        .search-btn {
+            background: #ff6b35;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+            padding: 0.5rem 1rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .table-wrapper {
+            background: white;
+            border: 3px solid #1a1a1a;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #1a1a1a;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #fff5f0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border: 1px solid #1a1a1a;
+        }
+
+        .badge-admin {
+            background: #ff6b35;
+            color: #1a1a1a;
+        }
+
+        .badge-editor {
+            background: #2196F3;
+            color: white;
+        }
+
+        .badge-member {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .status-active {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .status-inactive {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 0.3rem 0.8rem;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-decoration: none;
+            border: 2px solid #1a1a1a;
+            transition: all 0.2s ease;
+            display: inline-block;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-edit:hover, .btn-delete:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 2px 2px 0 #1a1a1a;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-left: 4px solid #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            animation: slideDown 0.3s ease;
+        }
+
+        .alert-success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .alert-error {
+            background: #f44336;
+            color: white;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 4px solid #ff6b35;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">D' BRADPITT</div>
+        <div class="nav-links">
+            <a href="/dashboard/" class="nav-btn">DASHBOARD</a>
+            <a href="/kategori/" class="nav-btn">KATEGORI</a>
+            <a href="/artikel/" class="nav-btn">ARTIKEL</a>
+            <a href="/galeri/" class="nav-btn">GALERI</a>
+            <a href="/tentang/" class="nav-btn">TENTANG</a>
+            <a href="/kontak/" class="nav-btn">KONTAK</a>
+            <a href="/logout/" class="nav-btn">LOGOUT</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="header-section">
+            <h1>USER MANAGEMENT</h1>
+            <form method="GET" class="search-form">
+                <input type="text" name="search" placeholder="Cari username, email, nama..." value="{{ search_query }}" class="search-input">
+                <button type="submit" class="search-btn">CARI</button>
+                {% if search_query %}
+                <a href="/users/" class="search-btn" style="background: #ddd;">RESET</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>NO</th>
+                        <th>USERNAME</th>
+                        <th>NAMA LENGKAP</th>
+                        <th>EMAIL</th>
+                        <th>GRUP</th>
+                        <th>STAFF</th>
+                        <th>STATUS</th>
+                        <th>AKSI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ user.username }}</strong></td>
+                        <td>{{ user.first_name }} {{ user.last_name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            {% if "Admin" in user.user_groups %}
+                            <span class="badge badge-admin">Admin</span>
+                            {% elif "Editor" in user.user_groups %}
+                            <span class="badge badge-editor">Editor</span>
+                            {% elif "Member" in user.user_groups %}
+                            <span class="badge badge-member">Member</span>
+                            {% else %}
+                            <span class="badge">No Group</span>
+                            {% endif %}
+                        </td>
+                        <td>{% if user.is_staff %}✅{% else %}❌{% endif %}</td>
+                        <td>
+                            {% if user.is_active %}
+                            <span class="status-active">Active</span>
+                            {% else %}
+                            <span class="status-inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="/users/edit/{{ user.id }}/" class="btn-edit">EDIT</a>
+                            {% if user != request.user %}
+                            <a href="/users/hapus/{{ user.id }}/" class="btn-delete">HAPUS</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>D' BradPitt - Premium Men's Fashion | Est. 2024</p>
+    </footer>
+
+    <script>
+        setTimeout(function() {
+            let alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                alert.style.transition = 'opacity 0.5s ease';
+                alert.style.opacity = '0';
+                setTimeout(function() {
+                    if (alert.parentElement) {
+                        alert.remove();
+                    }
+                }, 500);
+            });
+        }, 3000);
+    </script>
+</body>
+</html>
